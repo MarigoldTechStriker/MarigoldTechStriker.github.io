@@ -2280,7 +2280,8 @@
 
         <div class="selected-section-text" id="selectedSectionDisplay">Selected section: None</div>
 
-        <button class="section-continue-btn" id="sectionContinueBtn">Continue →</button>
+        <!-- UPDATED BUTTON WITH ONCLICK HANDLER -->
+        <button class="section-continue-btn" id="sectionContinueBtn" onclick="proceedToTestWindow()">Continue →</button>
 
         <div class="tip-notice-box">
           <b>Tip:</b> On the new digital SHSAT you will choose which section you want to do first. You will not be able to switch between sections during the test until you finish your selected section so start with the section you are most confident in.
@@ -2481,6 +2482,15 @@
         elaBtn.classList.remove('selected');
         display.innerText = 'Selected section: Math';
         continueBtn.classList.add('active');
+      }
+    }
+
+    /* NEW FUNCTION TO OPEN TEST WINDOW IN A NEW TAB */
+    function proceedToTestWindow() {
+      if (chosenSection && chosenSection !== 'None') {
+        window.open('https://marigoldtechstriker.github.io/testwindow.html', '_blank');
+      } else {
+        alert('Please select a section first.');
       }
     }
 
