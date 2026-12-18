@@ -1547,13 +1547,17 @@
 
     .selection-panel-btn.selected .panel-checkbox {
       background-color: #1B3B6F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
     }
 
     .selection-panel-btn.selected .panel-checkbox::after {
-      content: '✓';
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: bold;
+      content: '';
+      width: 8px;
+      height: 8px;
+      background-color: #ffffff;
     }
 
     .panel-btn-title {
