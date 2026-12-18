@@ -1548,21 +1548,17 @@
 
     .selection-panel-btn.selected .panel-radio {
       background-color: #1B3B6F;
-      display: flex;
-      border-radius: 50%;
-      box-sizing: border-box;
     }
 
     .selection-panel-btn.selected .panel-radio::after {
       content: '';
+      position: absolute;
+      inset: 0;
+      margin: auto;
       width: 8px;
       height: 8px;
       background-color: #ffffff;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-sizing: border-box;
     }
 
     .panel-btn-title {
