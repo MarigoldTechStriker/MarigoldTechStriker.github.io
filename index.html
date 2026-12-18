@@ -1548,20 +1548,10 @@
 
     .selection-panel-btn.selected .panel-radio {
       background-color: #1B3B6F;
-      background-image: radial-gradient(circle, #ffffff 3.5px, transperant 4px);
+      box-shadow: inset 0 0 0 4px #1B3B6F, inset 0 0 0 8px #ffffff;
+      border-color: #1B3B6F;
     }
-
-    .selection-panel-btn.selected .panel-radio::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      width: 8px;
-      height: 8px;
-      background-color: #ffffff;
-      border-radius: 50%;
-    }
-
+    
     .panel-btn-title {
       font-family: Arial, sans-serif;
       font-size: 1.4rem;
