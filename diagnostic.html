@@ -25,7 +25,7 @@
     h1 { font-weight: bold; font-size: clamp(1.75rem, 5vw, 36px); margin-bottom: 10px; line-height: 1.2; }
     p { font-size: clamp(1rem, 3.5vw, 1.15rem); line-height: 1.5; margin-bottom: 10px; }
 
-   .diagnostic-popup-overlay {
+    .diagnostic-popup-overlay {
       display: none;
       position: fixed;
       top: 0;
@@ -42,6 +42,9 @@
       padding: 40px 20px;
       box-sizing: border-box;
       overflow-y: auto;
+    }
+    .diagnostic-popup-overlay.is-open {
+      display: flex;
     }
     .popup-message {
       font-size: clamp(2rem, 8vw, 3.5rem);
@@ -61,7 +64,7 @@
     }
   </style>
 </head>
-<body class="overflow-locked">
+<body>
   <div class="diagnostic-popup-overlay" id="testPopup" role="dialog" aria-modal="true" aria-label="Test popup">
     <div class="popup-message">Test popup</div>
   </div>
@@ -89,8 +92,23 @@
     <p>Possible reasons: unstable internet connection, pop-ups are blocked, not logged in, accidentally closing the test window</p>
   </main>
   <script>
-    const btn = document.getElementById('mobileMenuBtn'), nav = document.getElementById('navLinks');
-    btn.addEventListener('click', () => btn.setAttribute('aria-expanded', nav.classList.toggle('active')));
+    const btn = document.getElementById('mobileMenuBtn');
+    const nav = document.getElementById('navLinks');
+    const popup = document.getElementById('testPopup');
+
+    function setPopupOpen(isOpen) {
+      popup.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('overflow-locked', isOpen);
+    }
+
+    btn.addEventListener('click', () => {
+      btn.setAttribute('aria-expanded', nav.classList.toggle('active'));
+    });
+
+    // Open popup immediately as soon as the page loads
+    window.addEventListener('DOMContentLoaded', () => {
+      setPopupOpen(true);
+    });
   </script>
 </body>
 </html>
