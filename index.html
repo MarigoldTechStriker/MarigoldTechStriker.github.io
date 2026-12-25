@@ -2385,7 +2385,6 @@
 
         <div class="selected-section-text" id="selectedSectionDisplay">Selected section: None</div>
 
-        <!-- UPDATED BUTTON WITH ONCLICK HANDLER -->
         <button class="section-continue-btn" id="sectionContinueBtn" onclick="proceedToTestWindow()">Continue →</button>
 
         <div class="tip-notice-box">
@@ -2590,10 +2589,11 @@
       }
     }
 
-    /* NEW FUNCTION TO OPEN TEST WINDOW IN A NEW TAB */
     function proceedToTestWindow() {
       if (chosenSection && chosenSection !== 'None') {
-        window.open('https://marigoldtechstriker.github.io/diagnostic.html', '_blank');
+        const url = new URL('https://marigoldtechstriker.github.io/diagnostic.html');
+        url.searchParams.set('section', chosenSection);
+        window.open(url.toString(), '_blank', 'noopener,noreferrer');
       } else {
         alert('Please select a section first.');
       }
