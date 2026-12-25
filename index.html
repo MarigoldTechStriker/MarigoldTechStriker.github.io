@@ -857,7 +857,6 @@
       animation-play-state: paused !important;
     }
 
-    /* REVAMPED PLAN PANELS */
     .subscription-cards-grid {
       display: flex;
       justify-content: center;
@@ -879,7 +878,6 @@
       border-radius: 24px;
     }
 
-    /* Emphasis outer frame for the middle Pro plan */
     .plan-card-wrapper.featured {
       background-color: #cbb1fc;
       padding: 12px;
@@ -1016,15 +1014,6 @@
       content: '✓';
       color: #1B3B6F;
       font-weight: bold;
-      flex-shrink: 0;
-    }
-
-    .plan-feature-list.bullets li::before {
-      content: '•';
-      color: #1B3B6F;
-      font-weight: bold;
-      font-size: 1.1rem;
-      line-height: 1.2;
       flex-shrink: 0;
     }
 
@@ -2264,9 +2253,10 @@
             <p class="plan-description">Everything you need to boost your score.</p>
             <button class="plan-checkout-btn" onclick="openModal('plan40')">Start Checkout</button>
             <div class="plan-includes-heading">Everything in Standard, plus:</div>
-            <ul class="plan-feature-list bullets">
-              <li>Deep analytics</li>
+            <ul class="plan-feature-list checks">
+              <li>Unlimited practice tests</li>
               <li>Study streaks with friends</li>
+              <li>Deep analytics such as timing per question and rapid guess tracking</li>
             </ul>
           </div>
         </div>
@@ -2281,9 +2271,11 @@
             <p class="plan-description">Basics without breaking the bank.</p>
             <button class="plan-checkout-btn" onclick="openModal('plan30')">Start Checkout</button>
             <div class="plan-includes-heading">Standard includes:</div>
-            <ul class="plan-feature-list bullets">
+            <ul class="plan-feature-list checks">
               <li>1 computer-adaptive test</li>
-              <li>Unlimited practice</li>
+              <li>Unlimited English and math lesson practices</li>
+              <li>Track your historical progress</li>
+              <li>Tailored study plan and weakness remediation</li>
             </ul>
           </div>
         </div>
