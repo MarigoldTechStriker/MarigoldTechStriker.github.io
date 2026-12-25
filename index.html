@@ -857,91 +857,175 @@
       animation-play-state: paused !important;
     }
 
+    /* REVAMPED PLAN PANELS */
     .subscription-cards-grid {
       display: flex;
       justify-content: center;
-      gap: 30px;
+      align-items: stretch;
+      gap: 24px;
       flex-wrap: wrap;
       margin-bottom: 30px;
-      max-width: 1200px;
+      max-width: 1120px;
       margin-left: auto;
       margin-right: auto;
       padding: 0 20px;
     }
 
-    .remodeled-plan-card-sketch {
-      background-color: #F7F8FA;
-      color: #333333;
+    .plan-card-wrapper {
+      flex: 1 1 300px;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 24px;
+    }
+
+    /* Emphasis outer frame for the middle Pro plan */
+    .plan-card-wrapper.featured {
+      background-color: #cbb1fc;
+      padding: 12px;
       border-radius: 28px;
-      width: 320px;
-      padding: 32px 28px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+      transform: translateY(-10px);
+    }
+
+    .plan-card {
+      background-color: #ffffff;
+      color: #111827;
+      border-radius: 22px;
+      padding: 28px 24px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       text-align: left;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-      border: 2px solid transparent;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      cursor: pointer;
-      position: relative;
+      height: 100%;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      border: 1px solid #E5E7EB;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .remodeled-plan-card-sketch:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      border-color: #007BFF;
+    .plan-card-wrapper.featured .plan-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      border: none;
+      box-shadow: none;
     }
 
-    .card-top-badge {
-      align-self: center;
-      background-color: #E8EEF5;
-      color: #1B3B6F;
-      border: 1px solid #C0D2E8;
-      border-radius: 20px;
-      padding: 6px 18px;
-      font-family: Arial, sans-serif;
+    .plan-card-wrapper:not(.featured) .plan-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .plan-pill-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid #D1D5DB;
+      background-color: #F9FAFB;
+      color: #111827;
       font-size: 0.85rem;
       font-weight: bold;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
-    .card-sketch-title {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 2rem;
-      font-weight: bold;
-      color: #1B3B6F;
-      margin-bottom: 12px;
-      line-height: 1.15;
-    }
-
-    .card-sketch-placeholder {
-      font-family: Arial, sans-serif;
-      font-size: 0.95rem;
-      color: #555555;
-      line-height: 1.45;
-      margin-bottom: 35px;
-      flex-grow: 1;
-    }
-
-    .card-sketch-price-row {
+    .plan-price-row {
       display: flex;
       align-items: baseline;
       gap: 4px;
-      margin-top: auto;
+      margin-bottom: 12px;
     }
 
-    .price-large {
-      font-family: Arial, sans-serif;
-      font-size: 2.3rem;
+    .plan-price-large {
+      font-size: 2.6rem;
       font-weight: bold;
+      color: #111827;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .plan-price-unit {
+      font-size: 1rem;
+      color: #6B7280;
+      font-weight: normal;
+    }
+
+    .plan-description {
+      font-size: 0.95rem;
+      color: #6B7280;
+      line-height: 1.45;
+      margin-bottom: 22px;
+      min-height: 44px;
+    }
+
+    .plan-checkout-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid #D1D5DB;
+      background-color: #ffffff;
+      color: #111827;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 24px;
+    }
+
+    .plan-checkout-btn:hover {
+      background-color: #F3F4F6;
+      transform: translateY(-1px);
+    }
+
+    .plan-card-wrapper.featured .plan-checkout-btn {
+      background-color: #18181B;
+      color: #ffffff;
+      border-color: #18181B;
+      box-shadow: 0 6px 14px rgba(24, 24, 27, 0.22);
+    }
+
+    .plan-card-wrapper.featured .plan-checkout-btn:hover {
+      background-color: #27272A;
+    }
+
+    .plan-includes-heading {
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: #374151;
+      margin-bottom: 12px;
+    }
+
+    .plan-feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-feature-list li {
+      font-size: 0.92rem;
+      color: #374151;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .plan-feature-list.checks li::before {
+      content: '✓';
       color: #1B3B6F;
+      font-weight: bold;
+      flex-shrink: 0;
     }
 
-    .price-small {
-      font-family: Arial, sans-serif;
-      font-size: 1.05rem;
+    .plan-feature-list.bullets li::before {
+      content: '•';
+      color: #1B3B6F;
       font-weight: bold;
-      color: #555555;
+      font-size: 1.1rem;
+      line-height: 1.2;
+      flex-shrink: 0;
     }
 
     .subscription-footer-caption {
@@ -1653,8 +1737,20 @@
       .hero-left { align-items: center; text-align: center; }
       .title-sans-row { justify-content: center; }
       .school-card-window { width: 100%; height: 280px; }
-      .subscription-cards-grid { flex-direction: column; align-items: center; }
-      .remodeled-plan-card-sketch { width: 100%; max-width: 340px; }
+      .subscription-cards-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+      .plan-card-wrapper {
+        width: 100%;
+        max-width: 360px;
+      }
+      .plan-card-wrapper.featured {
+        transform: none;
+      }
+      .plan-description {
+        min-height: auto;
+      }
       
       .panel-navy-bg-fullwidth { padding-top: 40px; padding-bottom: 40px; }
       .raise-score-title-serif { font-size: 2.2rem; margin-bottom: 6px; }
@@ -2141,33 +2237,57 @@
 
       <div class="subscription-cards-grid">
         
-        <div class="remodeled-plan-card-sketch" onclick="openModal('plan400')">
-          <div class="card-top-badge">2 Months On Us</div>
-          <div class="card-sketch-title">Annual Plan</div>
-          <div class="card-sketch-placeholder">More time to practice and boost your scores with our complete annual toolkit.</div>
-          <div class="card-sketch-price-row">
-            <span class="price-large">$400</span>
-            <span class="price-small">/year</span>
+        <!-- Left Plan: Pro+ -->
+        <div class="plan-card-wrapper">
+          <div class="plan-card">
+            <span class="plan-pill-badge">Pro+</span>
+            <div class="plan-price-row">
+              <span class="plan-price-large">$400</span>
+              <span class="plan-price-unit">/year</span>
+            </div>
+            <p class="plan-description">More time to practice and boost your scores.</p>
+            <button class="plan-checkout-btn" onclick="openModal('plan400')">Start Checkout</button>
+            <div class="plan-includes-heading">Pro+ includes:</div>
+            <ul class="plan-feature-list checks">
+              <li>Everything in Pro</li>
+              <li>2 months on us</li>
+            </ul>
           </div>
         </div>
 
-        <div class="remodeled-plan-card-sketch" onclick="openModal('plan30')">
-          <div class="card-top-badge">Budget-Friendly</div>
-          <div class="card-sketch-title">Monthly Plan</div>
-          <div class="card-sketch-placeholder">Basics for what you need without breaking the bank. Great for steady practice.</div>
-          <div class="card-sketch-price-row">
-            <span class="price-large">$30</span>
-            <span class="price-small">/month</span>
+        <!-- Middle Plan: Pro (Emphasized with #cbb1fc outer frame and white inner background) -->
+        <div class="plan-card-wrapper featured">
+          <div class="plan-card">
+            <span class="plan-pill-badge">Pro</span>
+            <div class="plan-price-row">
+              <span class="plan-price-large">$40</span>
+              <span class="plan-price-unit">/month</span>
+            </div>
+            <p class="plan-description">Everything you need to boost your score.</p>
+            <button class="plan-checkout-btn" onclick="openModal('plan40')">Start Checkout</button>
+            <div class="plan-includes-heading">Everything in Standard, plus:</div>
+            <ul class="plan-feature-list bullets">
+              <li>Deep analytics</li>
+              <li>Study streaks with friends</li>
+            </ul>
           </div>
         </div>
 
-        <div class="remodeled-plan-card-sketch" onclick="openModal('plan40')">
-          <div class="card-top-badge">Most Popular</div>
-          <div class="card-sketch-title">Monthly Plan</div>
-          <div class="card-sketch-placeholder">Everything included with unlimited weekly computer-adaptive practice tests.</div>
-          <div class="card-sketch-price-row">
-            <span class="price-large">$40</span>
-            <span class="price-small">/month</span>
+        <!-- Right Plan: Standard -->
+        <div class="plan-card-wrapper">
+          <div class="plan-card">
+            <span class="plan-pill-badge">Standard</span>
+            <div class="plan-price-row">
+              <span class="plan-price-large">$30</span>
+              <span class="plan-price-unit">/month</span>
+            </div>
+            <p class="plan-description">Basics without breaking the bank.</p>
+            <button class="plan-checkout-btn" onclick="openModal('plan30')">Start Checkout</button>
+            <div class="plan-includes-heading">Standard includes:</div>
+            <ul class="plan-feature-list bullets">
+              <li>1 computer-adaptive test</li>
+              <li>Unlimited practice</li>
+            </ul>
           </div>
         </div>
 
