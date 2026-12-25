@@ -40,7 +40,7 @@
 </head>
 <body>
   <div class="diagnostic-popup-overlay" id="testPopup" role="dialog" aria-modal="true" aria-label="Test popup">
-    <div class="popup-message">Test popup</div>
+    <div class="popup-message" id="popupMessage">Test popup</div>
   </div>
 
   <nav class="top-nav" aria-label="Main Navigation">
@@ -68,10 +68,27 @@
   </main>
 
   <script>
-    const btn = document.getElementById('mobileMenuBtn'), nav = document.getElementById('navLinks'), popup = document.getElementById('testPopup');
-    const setPopupOpen = open => { popup.classList.toggle('is-open', open); document.body.classList.toggle('overflow-locked', open); };
-    btn.addEventListener('click', () => btn.setAttribute('aria-expanded', nav.classList.toggle('active')));
-    window.addEventListener('DOMContentLoaded', () => setPopupOpen(true));
+    const btn = document.getElementById('mobileMenuBtn');
+    const nav = document.getElementById('navLinks');
+    const popup = document.getElementById('testPopup');
+    const popupMessage = document.getElementById('popupMessage');
+
+    const setPopupOpen = open => {
+      popup.classList.toggle('is-open', open);
+      document.body.classList.toggle('overflow-locked', open);
+    };
+
+    btn.addEventListener('click', () =>
+      btn.setAttribute('aria-expanded', nav.classList.toggle('active'))
+    );
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const section = new URLSearchParams(window.location.search).get('section');
+      if (section === 'ELA' || section === 'Math') {
+        popupMessage.textContent = section;
+      }
+      setPopupOpen(true);
+    });
   </script>
 </body>
 </html>
